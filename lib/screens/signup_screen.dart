@@ -63,9 +63,11 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: email,
                 decoration: const InputDecoration(labelText: "Email"),
                 validator: (value) {
-                  // bug 6
                   if (value == null || value.isEmpty) {
                     return "Email is required";
+                  }
+                  if(!value.contains("@gmail.com")){
+                    return "Email must be a valid Gmail address";
                   }
 
                   return null;
@@ -91,9 +93,11 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                 ),
                 validator: (value) {
-                  // bug 7
                   if (value == null || value.isEmpty) {
                     return "Password is required";
+                  }
+                  if(value.length<6){
+                    return "Password must be at least 6 characters";
                   }
                   return null;
                 },
